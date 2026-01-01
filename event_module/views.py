@@ -45,8 +45,11 @@ class EventListCreateView(generics.ListCreateAPIView):
 class EventDetailView(generics.RetrieveUpdateDestroyAPIView):
     queryset = Event.objects.all()
     serializer_class = EventMiniSerializer
-    permission_classes = [IsAdmin]
 
+    def get_permissions(self):
+        if self.request.method == "GET":
+            return [IsAuthenticated()]
+        return [IsAdmin()]
 
 
 class RegisterEventView(APIView):
