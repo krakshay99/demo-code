@@ -1,0 +1,13 @@
+.env
+
+media/
+
+*/migrations/
+
+.idea/
+
+*.pot
+
+*.pyc
+
+__pycache__
